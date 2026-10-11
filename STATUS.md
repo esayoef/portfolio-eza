@@ -28,7 +28,7 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 | Toggle tema gelap/terang (Must di PRD) | Belum ada, situs gelap saja |
 
 ## Risiko utama
-1. **Belum ada cadangan online.** Git lokal sudah ada (11 Okt 2026), tapi belum di-push ke GitHub.
+1. **Deploy masih manual.** Kode sudah di GitHub (esayoef/portfolio-eza), tapi Vercel masih deploy lewat CLI, belum dari repo.
 2. **Dokumen tidak sesuai hasil.** PRD/Design-Spec masih placeholder `[Nama Kamu]`, merekomendasikan Astro dan tema terang krem (Fraunces). Hasil akhirnya React, gelap saja, Helvetica Neue. Perlu diputuskan mana acuan resminya.
 3. **Font dari `db.onlinewebfonts.com`.** Lisensi "Helvetica Neue ME" belum jelas dan bergantung pada server pihak ketiga.
 4. **Tidak ada `<h1>`** di halaman. Nama di hero hanya `span`; buruk untuk SEO dan pembaca layar.
@@ -113,12 +113,13 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 - Deploy ke Vercel via CLI (`.vercel/project.json`, project `ezaefrizal`), live di `ezaefrizal.vercel.app`.
 - `.gitignore` sudah mengecualikan `.vercel` dan `.env*` (berisi token OIDC Vercel).
 - 11 Okt 2026: `git init` di root `portfolio-eza` (branch `main`), commit pertama. `.gitignore` ditambah `node_modules`, `dist`, `*.tsbuildinfo`.
+- 11 Okt 2026: dipublikasikan Bos lewat GitHub Desktop ke https://github.com/esayoef/portfolio-eza (`origin/main`). Push berikutnya lewat GitHub Desktop (git CLI di laptop belum punya kredensial).
 
 **Belum**
-- Remote GitHub (laptop belum login `gh`); deploy otomatis dari Git.
+- Deploy otomatis dari Git (Vercel belum terhubung ke repo).
 - Domain kustom (`.com`/`.id`), header keamanan, analitik tanpa cookie (Plausible/Umami).
 
 **Langkah berikutnya**
-1. Buat repo privat di GitHub, push `main`, lalu hubungkan ke Vercel agar deploy otomatis.
+1. Hubungkan project Vercel `ezaefrizal` ke repo GitHub (root directory `portfolio`) agar deploy otomatis.
 2. Putuskan domain dan pasang.
 3. Aktifkan analitik ringan.
