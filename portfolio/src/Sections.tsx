@@ -289,12 +289,13 @@ function Karya() {
           href="https://www.uksw.edu/info-rpl/"
           status="Active"
           image={
-            <div className="aspect-[16/9] bg-[#f3f4f6]">
+            // On desktop the Taskify tile sets the row height, so this image fills it instead of leaving a gap.
+            <div className="aspect-[16/9] bg-[#f3f4f6] lg:absolute lg:inset-0 lg:aspect-auto">
               <img
                 src="/work/uksw-rpl.jpg"
                 alt="Halaman Program Rekognisi Pembelajaran Lampau di situs UKSW"
                 loading="lazy"
-                className={`${imgZoom} object-cover object-top`}
+                className={`${imgZoom} object-cover object-left-top`}
               />
             </div>
           }
