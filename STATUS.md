@@ -1,7 +1,7 @@
 # STATUS – Website Portofolio Eza Efrizal
 
 Terakhir diperbarui: 11 Oktober 2026 · oleh tim (David, Eva, Nexon, Davie, Jarvis, Andrew)
-Sumber penilaian: isi folder `portfolio-eza`, waktu modifikasi file, dan situs live. Belum ada riwayat git.
+Sumber penilaian: isi folder `portfolio-eza`, waktu modifikasi file, dan situs live. Kode tersimpan di git (repo privat esayoef/portfolio-eza).
 
 ## Ringkasan proyek
 Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang), berbahasa Indonesia, tujuannya mendapat peran front-end dan klien freelance.
@@ -113,7 +113,7 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 - Deploy ke Vercel via CLI (`.vercel/project.json`, project `ezaefrizal`), live di `ezaefrizal.vercel.app`.
 - `.gitignore` sudah mengecualikan `.vercel` dan `.env*` (berisi token OIDC Vercel).
 - 11 Okt 2026: `git init` di root `portfolio-eza` (branch `main`), commit pertama. `.gitignore` ditambah `node_modules`, `dist`, `*.tsbuildinfo`.
-- 11 Okt 2026: dipublikasikan Bos lewat GitHub Desktop ke https://github.com/esayoef/portfolio-eza (`origin/main`). Push berikutnya lewat GitHub Desktop (git CLI di laptop belum punya kredensial).
+- 11 Okt 2026: dipublikasikan Bos lewat GitHub Desktop ke https://github.com/esayoef/portfolio-eza (`origin/main`), repo **private** (dicek di GitHub Desktop), laptop dan GitHub sinkron. Push berikutnya lewat GitHub Desktop (git CLI di laptop belum punya kredensial).
 
 **Belum**
 - Deploy otomatis dari Git (Vercel belum terhubung ke repo).
