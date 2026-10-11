@@ -18,7 +18,7 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 |---|---|
 | Hero (foto cutout, nama berjalan, parallax) | Selesai |
 | Navbar desktop + drawer mobile | Selesai |
-| Karya pilihan (6 proyek, bento) | Selesai |
+| Karya pilihan (6 proyek, bento) | Selesai. 12 Okt 2026: TradeX diganti Taskify + studi kasus (user flow, keputusan UI/UX, teknologi, galeri layar) dan label "Status: Active" |
 | Tentang + statistik + sertifikat Oracle + proses desain Satya Pet + keahlian | Selesai |
 | Perjalanan (linimasa 4 item) | Selesai |
 | Kerja sama (3 kartu, tanpa harga) | Selesai |

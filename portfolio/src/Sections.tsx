@@ -146,6 +146,21 @@ function Section({ id, children, className = '' }: { id: string; children: React
 
 /* ------------------------------ Karya: bento ------------------------------ */
 
+/** Project status pill, e.g. "Status: Active", with a pulsing dot for live projects. */
+function StatusBadge({ label, className = '' }: { label: string; className?: string }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-2 rounded-full border border-cream/15 bg-ink/75 px-3 py-1.5 text-xs text-cream backdrop-blur-md ${className}`}
+    >
+      <span className="relative flex h-2 w-2" aria-hidden="true">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#4ade80] opacity-60 motion-reduce:animate-none" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#4ade80]" />
+      </span>
+      Status: {label}
+    </span>
+  )
+}
+
 function WorkTile({
   className = '',
   delay = 0,
@@ -155,6 +170,7 @@ function WorkTile({
   stack,
   summary,
   href,
+  status,
 }: {
   className?: string
   delay?: number
@@ -165,6 +181,8 @@ function WorkTile({
   summary: string
   /** Live URL; when set, the whole tile opens it in a new tab. */
   href?: string
+  /** Shown as a pill over the image, e.g. "Active". */
+  status?: string
 }) {
   const Tag = href ? 'a' : 'article'
   return (
@@ -174,7 +192,10 @@ function WorkTile({
       style={d(delay)}
       className={`group flex flex-col overflow-hidden rounded-2xl border border-cream/10 bg-panel transition-colors ${href ? 'hover:border-accent/60' : ''} ${className}`}
     >
-      <div className="relative min-h-0 flex-1 overflow-hidden">{image}</div>
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        {image}
+        {status && <StatusBadge label={status} className="absolute left-4 top-4 z-10" />}
+      </div>
       <div className="flex items-start justify-between gap-6 p-6 sm:p-7">
         <div className="flex flex-col gap-2">
           <p className="text-sm text-cream/55">
@@ -266,6 +287,7 @@ function Karya() {
           stack="Situs resmi UKSW"
           summary="Halaman Program Rekognisi Pembelajaran Lampau dengan tab Informasi, Alur, Jadwal, Penyelenggara, Kriteria, Persyaratan, dan Unduhan. Masih aktif dipakai."
           href="https://www.uksw.edu/info-rpl/"
+          status="Active"
           image={
             <div className="aspect-[16/9] bg-[#f3f4f6]">
               <img
@@ -278,44 +300,28 @@ function Karya() {
           }
         />
 
-        {/* TradeX has no screenshot yet, so it is a typographic tile built from its real feature list. */}
-        <article
-          data-reveal="up"
-          style={d(120)}
-          className="group flex flex-col justify-between gap-10 rounded-2xl bg-accent p-7 text-ink sm:p-10 lg:col-span-7"
-        >
-          <div className="flex flex-col gap-4">
-            <p className="text-sm text-ink/70">Proyek pribadi, HTML, CSS, JavaScript</p>
-            <h3 className="text-4xl leading-[1.02] tracking-tight sm:text-5xl">TradeX, simulator trading portofolio</h3>
-            <p className="max-w-[56ch] leading-relaxed text-ink/80">
-              Simulasi saham dan kripto di browser dengan grafik candlestick per timeframe. Saya memperbaiki posisi penanda
-              beli/jual di grafik dan logika hitung untung-rugi, lalu membuat landing page yang memakai design system
-              aplikasinya.
-            </p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <div>
-              <p className="mb-3 text-sm text-ink/70">Aset</p>
-              <ul className="flex flex-wrap gap-2">
-                {['BBCA', 'TLKM', 'GOTO', 'BTC', 'ETH'].map((t) => (
-                  <li key={t} className="rounded-full border border-ink/25 px-3.5 py-1.5 text-sm">
-                    {t}
-                  </li>
-                ))}
-              </ul>
+        <WorkTile
+          className="lg:col-span-7"
+          delay={120}
+          title="Taskify, task board ala Trello"
+          kind="Proyek fullstack"
+          stack="React, Express, PostgreSQL"
+          summary="Board, List, dan Card yang bisa digeser, Checklist, tenggat, dan pengingat lewat lonceng dan email. Bisa dicoba langsung dengan akun demo."
+          href={TASKIFY_URL}
+          status="Active"
+          image={
+            <div className="aspect-[16/10] bg-[#0b1220]">
+              <img
+                src="/work/taskify/board-dark.webp"
+                alt="Board Taskify mode gelap dengan List To Do, Doing, Review, dan Done"
+                width={1440}
+                height={900}
+                loading="lazy"
+                className={`${imgZoom} object-cover object-top`}
+              />
             </div>
-            <div>
-              <p className="mb-3 text-sm text-ink/70">Indikator teknikal</p>
-              <ul className="flex flex-wrap gap-2">
-                {['MA', 'EMA', 'Bollinger Bands', 'RSI', 'MACD'].map((t) => (
-                  <li key={t} className="rounded-full bg-ink px-3.5 py-1.5 text-sm text-cream">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </article>
+          }
+        />
 
         {/* FTI FOOD: full-width band, copy on the left and three prototype screens on the right. */}
         <article
@@ -350,7 +356,174 @@ function Karya() {
           </div>
         </article>
       </div>
+
+      <TaskifyCase />
     </Section>
+  )
+}
+
+/* ------------------------- Taskify: case study ------------------------- */
+
+const TASKIFY_URL = 'https://ezaefrizal-taskify.vercel.app'
+
+// The path a recruiter takes on the live app, from the landing page to a reminder.
+const TASKIFY_FLOW = [
+  { title: 'Landing', body: 'Satu tombol utama, "Coba Akun Demo", supaya pengunjung bisa mencoba tanpa mendaftar.' },
+  { title: 'Masuk atau daftar', body: 'Form muncul di atas landing yang di-blur, jadi pengguna tidak merasa pindah halaman.' },
+  { title: 'Daftar board', body: 'Semua board milik pengguna. Board baru langsung berisi List To Do, Doing, Review, dan Done.' },
+  { title: 'Isi board', body: 'Card digeser antar List dengan drag and drop. Urutan dan posisinya tersimpan.' },
+  { title: 'Detail card', body: 'Deskripsi, prioritas, tenggat, Checklist, dan lampiran dalam satu modal. Pindah List juga bisa dari sini.' },
+  { title: 'Pengingat', body: 'Pilih tanggal dan jam, lalu pengingat datang lewat lonceng di aplikasi, email, atau keduanya.' },
+]
+
+const TASKIFY_UX = [
+  {
+    title: 'Coba dalam satu menit',
+    body: 'Target utamanya recruiter. Akun demo, data contoh yang direset tiap hari, dan alur pendek membuat aplikasi bisa dinilai tanpa daftar.',
+  },
+  {
+    title: 'Status terbaca dari kartu',
+    body: 'Prioritas, progres Checklist (mis. 1/3), dan tanda tenggat (Besok, Hari ini, Lewat dalam merah) tampil di card, jadi tidak perlu membuka satu per satu.',
+  },
+  {
+    title: 'Liquid Glass, terang dan gelap',
+    body: 'Panel kaca dengan blur, tombol yang berpendar saat disorot, dan toggle tema. Setelah masuk, latar berganti ke pola konstelasi supaya terasa beda dari landing.',
+  },
+  {
+    title: 'Ramah layar sentuh',
+    body: 'Drag and drop di HP kurang nyaman, jadi card juga bisa dipindah List lewat pilihan di modal.',
+  },
+]
+
+const TASKIFY_SHOTS = [
+  { src: '/work/taskify/landing.webp', w: 1440, h: 900, alt: 'Landing Taskify mode terang dengan tombol Coba Akun Demo', caption: 'Landing, mode terang' },
+  { src: '/work/taskify/modal.webp', w: 1440, h: 900, alt: 'Modal card Taskify dengan tenggat, pengingat, dan Checklist', caption: 'Modal card: tenggat, pengingat, Checklist' },
+  { src: '/work/taskify/login-dark.webp', w: 1440, h: 900, alt: 'Halaman masuk Taskify mode gelap di atas landing yang di-blur', caption: 'Masuk, di atas landing yang di-blur' },
+  { src: '/work/taskify/bell-dark.webp', w: 1440, h: 900, alt: 'Panel lonceng notifikasi Taskify berisi daftar pengingat', caption: 'Lonceng pengingat' },
+]
+
+const TASKIFY_STACK = ['React', 'Vite', 'Tailwind CSS', 'dnd-kit', 'Express', 'Vercel Functions', 'PostgreSQL (Supabase)', 'JWT cookie', 'pg_cron', 'Resend']
+
+function TaskifyCase() {
+  return (
+    <div id="taskify" className="mt-20 scroll-mt-24 border-t border-cream/15 pt-10">
+      <div className="mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-3">
+          <div data-reveal="up" className="flex flex-wrap items-center gap-3">
+            <p className="text-sm text-cream/55">Studi kasus</p>
+            <StatusBadge label="Active" />
+          </div>
+          <h3 data-reveal="rise" className="text-3xl tracking-tight sm:text-5xl">
+            <span>Taskify, dari PRD sampai live</span>
+          </h3>
+          <p data-reveal="up" style={d(120)} className="max-w-[62ch] leading-relaxed text-cream/70">
+            Aplikasi task board ala Trello versi ringkas, dibangun sebagai proyek fullstack: antarmuka React, REST API,
+            database, autentikasi, dan pengingat otomatis. Prosesnya dimulai dari PRD, user flow di FigJam, dan prototype
+            Figma terang dan gelap sebelum masuk ke kode.
+          </p>
+        </div>
+        <a
+          href={TASKIFY_URL}
+          target="_blank"
+          rel="noreferrer"
+          data-reveal="fade"
+          className="group inline-flex shrink-0 items-center gap-3 self-start bg-accent px-6 py-3.5 text-ink transition-transform active:scale-[0.98] lg:self-auto"
+        >
+          Coba akun demo
+          <ArrowUpRight {...ICON} size={18} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+        </a>
+      </div>
+
+      {/* User flow: numbered steps, two columns on desktop. */}
+      <h4 data-reveal="up" className="mb-6 text-xl tracking-tight sm:text-2xl">
+        User flow
+      </h4>
+      <ol className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {TASKIFY_FLOW.map((s, i) => (
+          <li key={s.title} data-reveal="up" style={d(i * 80)} className="flex gap-4 border-t border-cream/15 pt-5">
+            <span className="text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <p className="text-lg tracking-tight">{s.title}</p>
+              <p className="mt-1 text-sm leading-relaxed text-cream/65">{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-16 grid gap-12 lg:grid-cols-12">
+        <div className="flex flex-col gap-8 lg:col-span-5">
+          <h4 data-reveal="up" className="text-xl tracking-tight sm:text-2xl">
+            Keputusan UI/UX
+          </h4>
+          {TASKIFY_UX.map((u, i) => (
+            <div key={u.title} data-reveal="up" style={d(i * 90)}>
+              <p className="text-lg tracking-tight">{u.title}</p>
+              <p className="mt-1 leading-relaxed text-cream/65">{u.body}</p>
+            </div>
+          ))}
+          <div data-reveal="up">
+            <p className="mb-3 text-lg tracking-tight">Teknologi</p>
+            <ul className="flex flex-wrap gap-2">
+              {TASKIFY_STACK.map((t) => (
+                <li key={t} className="rounded-full border border-cream/20 px-3.5 py-1.5 text-sm text-cream/85">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Screens: four desktop shots plus the phone view. Every tile opens the full-size image. */}
+        <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:col-span-7">
+          {TASKIFY_SHOTS.map((s, i) => (
+            <a
+              key={s.src}
+              href={s.src}
+              target="_blank"
+              rel="noreferrer"
+              data-reveal="up"
+              style={d(i * 100)}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-cream/10 bg-panel transition-colors hover:border-accent/60"
+            >
+              <div className="overflow-hidden">
+                <img
+                  src={s.src}
+                  alt={s.alt}
+                  width={s.w}
+                  height={s.h}
+                  loading="lazy"
+                  className="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+              <p className="p-4 text-sm text-cream/65">{s.caption}</p>
+            </a>
+          ))}
+          <a
+            href="/work/taskify/mobile.webp"
+            target="_blank"
+            rel="noreferrer"
+            data-reveal="up"
+            className="group col-span-2 flex items-center gap-6 overflow-hidden rounded-2xl border border-cream/10 bg-panel p-5 transition-colors hover:border-accent/60 sm:p-6"
+          >
+            <img
+              src="/work/taskify/mobile.webp"
+              alt="Landing Taskify di layar HP, mode gelap"
+              width={390}
+              height={844}
+              loading="lazy"
+              className="w-24 shrink-0 rounded-xl transition-transform duration-700 ease-out group-hover:-translate-y-1 sm:w-32"
+            />
+            <div>
+              <p className="text-lg tracking-tight">Responsif sampai layar HP</p>
+              <p className="mt-1 text-sm leading-relaxed text-cream/65">
+                Di HP navbar menyusut jadi logo dan satu tombol, judul turun ke bawah, dan tombol "Coba Akun Demo" tetap
+                terlihat tanpa menggulir.
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
   )
 }
 
