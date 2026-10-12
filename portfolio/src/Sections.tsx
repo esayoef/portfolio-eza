@@ -304,7 +304,7 @@ function Karya() {
         <WorkTile
           className="lg:col-span-7"
           delay={120}
-          title="Taskify, task board ala Trello"
+          title="Taskify, papan tugas berbasis Board dan List"
           kind="Proyek fullstack"
           stack="React, Express, PostgreSQL"
           summary="Board, List, dan Card yang bisa digeser, Checklist, tenggat, dan pengingat lewat lonceng dan email. Bisa dicoba langsung dengan akun demo."
@@ -367,7 +367,7 @@ function Karya() {
 
 const TASKIFY_URL = 'https://ezaefrizal-taskify.vercel.app'
 
-// The path a recruiter takes on the live app, from the landing page to a reminder.
+// The path a visitor takes on the live app, from the landing page to a reminder.
 const TASKIFY_FLOW = [
   { title: 'Landing', body: 'Satu tombol utama, "Coba Akun Demo", supaya pengunjung bisa mencoba tanpa mendaftar.' },
   { title: 'Masuk atau daftar', body: 'Form muncul di atas landing yang di-blur, jadi pengguna tidak merasa pindah halaman.' },
@@ -380,7 +380,7 @@ const TASKIFY_FLOW = [
 const TASKIFY_UX = [
   {
     title: 'Coba dalam satu menit',
-    body: 'Target utamanya recruiter. Akun demo, data contoh yang direset tiap hari, dan alur pendek membuat aplikasi bisa dinilai tanpa daftar.',
+    body: 'Akun demo, data contoh yang direset tiap hari, dan alur yang pendek membuat Taskify bisa langsung dicoba tanpa mendaftar.',
   },
   {
     title: 'Status terbaca dari kartu',
@@ -418,7 +418,7 @@ function TaskifyCase() {
             <span>Taskify, dari PRD sampai live</span>
           </h3>
           <p data-reveal="up" style={d(120)} className="max-w-[62ch] leading-relaxed text-cream/70">
-            Aplikasi task board ala Trello versi ringkas, dibangun sebagai proyek fullstack: antarmuka React, REST API,
+            Aplikasi untuk mengatur pekerjaan lewat Board, List, dan Card, dibangun sebagai proyek fullstack: antarmuka React, REST API,
             database, autentikasi, dan pengingat otomatis. Prosesnya dimulai dari PRD, user flow di FigJam, dan prototype
             Figma terang dan gelap sebelum masuk ke kode.
           </p>
