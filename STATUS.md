@@ -121,5 +121,5 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 
 **Langkah berikutnya**
 1. Hubungkan project Vercel `ezaefrizal` ke repo GitHub (root directory `portfolio`) agar deploy otomatis.
-2. Putuskan domain dan pasang.
+2. Domain: pakai `ezaefrizal.vercel.app` dulu (keputusan Bos 12 Okt 2026). Deploy otomatis dari GitHub ditanyakan lagi ke Bos 13 Okt.
 3. Aktifkan analitik ringan.
