@@ -8,11 +8,11 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 
 - Kode: `portfolio/` (React 19 + Vite 8 + Tailwind 4 + TypeScript, ikon lucide-react).
 - Live: https://ezaefrizal.vercel.app (Vercel, project `ezaefrizal`). Build live sama dengan `portfolio/dist` lokal (bundle `index-BaBr6qaQ.js`, dicek 11 Okt 2026).
-- Dokumen: `PRD-Portofolio.md`, `Design-Spec.md`, `mockup.html` (semuanya v0.1, 8 Okt 2026).
+- Dokumen: `PRD-Portofolio.md` dan `Design-Spec.md` v0.2 (12 Okt 2026), sudah sesuai situs gelap. Mockup krem lama dihapus atas permintaan Bos (masih ada di riwayat git).
 - Kode terakhir diubah 8 Okt 2026 21:02, build terakhir 21:11.
 
 ## Progres saat ini
-**Tahap: MVP sudah live, belum dipoles.** Semua section utama sudah jadi dengan konten asli. Yang tersisa: keputusan arah desain vs dokumen, formulir sungguhan, SEO/aksesibilitas, QA, git, dan domain.
+**Tahap: MVP sudah live, belum dipoles.** Semua section utama sudah jadi dengan konten asli. Yang tersisa: formulir sungguhan, SEO/aksesibilitas, QA, dan deploy otomatis. Arah desain (gelap), git, dan domain (vercel.app) sudah diputuskan.
 
 | Section | Status |
 |---|---|
@@ -29,7 +29,7 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 
 ## Risiko utama
 1. **Deploy masih manual.** Kode sudah di GitHub (esayoef/portfolio-eza), tapi Vercel masih deploy lewat CLI, belum dari repo.
-2. **Dokumen tidak sesuai hasil.** PRD/Design-Spec masih placeholder `[Nama Kamu]`, merekomendasikan Astro dan tema terang krem (Fraunces). Hasil akhirnya React, gelap saja, Helvetica Neue. Perlu diputuskan mana acuan resminya.
+2. **Dokumen sudah sesuai hasil (12 Okt 2026).** Bos memutuskan desain gelap yang live jadi acuan; PRD dan Design-Spec diperbarui ke v0.2.
 3. **Font dari `db.onlinewebfonts.com`.** Lisensi "Helvetica Neue ME" belum jelas dan bergantung pada server pihak ketiga.
 4. **Tidak ada `<h1>`** di halaman. Nama di hero hanya `span`; buruk untuk SEO dan pembaca layar.
 
@@ -46,7 +46,7 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 - Belum ada pengukuran metrik (tidak ada analitik).
 
 **Langkah berikutnya**
-1. Putuskan bersama Bos: dokumen ikut hasil (gelap, React) atau situs ikut dokumen.
+1. Selesai 12 Okt 2026: dokumen ikut hasil (gelap, React), PRD v0.2 sudah ditulis.
 2. Perbarui PRD ke v0.2 sesuai keputusan itu, tandai pertanyaan terbuka yang sudah terjawab.
 3. Tetapkan target rilis "v1 final" (domain, form, QA).
 
