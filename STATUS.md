@@ -1,6 +1,6 @@
 # STATUS – Website Portofolio Eza Efrizal
 
-Terakhir diperbarui: 11 Oktober 2026 · oleh tim (David, Eva, Nexon, Davie, Jarvis, Andrew)
+Terakhir diperbarui: 13 Oktober 2026 · oleh tim (David, Eva, Nexon, Davie, Jarvis, Andrew)
 Sumber penilaian: isi folder `portfolio-eza`, waktu modifikasi file, dan situs live. Kode tersimpan di git (repo privat esayoef/portfolio-eza).
 
 ## Ringkasan proyek
@@ -12,7 +12,7 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 - Kode terakhir diubah 8 Okt 2026 21:02, build terakhir 21:11.
 
 ## Progres saat ini
-**Tahap: MVP sudah live, belum dipoles.** Semua section utama sudah jadi dengan konten asli. Yang tersisa: formulir sungguhan, SEO/aksesibilitas, QA, dan deploy otomatis. Arah desain (gelap), git, dan domain (vercel.app) sudah diputuskan.
+**Tahap: MVP sudah live, belum dipoles.** Semua section utama sudah jadi dengan konten asli. Yang tersisa: formulir sungguhan, SEO/aksesibilitas, dan QA. Arah desain (gelap), git, domain (vercel.app), dan deploy otomatis dari GitHub sudah beres.
 
 | Section | Status |
 |---|---|
@@ -28,7 +28,7 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 | Toggle tema gelap/terang (Must di PRD) | Belum ada, situs gelap saja |
 
 ## Risiko utama
-1. **Deploy masih manual.** Kode sudah di GitHub (esayoef/portfolio-eza), tapi Vercel masih deploy lewat CLI, belum dari repo.
+1. **Deploy otomatis baru disambungkan (13 Okt 2026).** Vercel `ezaefrizal` kini terhubung ke repo GitHub esayoef/portfolio-eza (branch `main`, root directory `portfolio`, preset Vite). Perlu dibuktikan dengan push pertama.
 2. **Dokumen sudah sesuai hasil (12 Okt 2026).** Bos memutuskan desain gelap yang live jadi acuan; PRD dan Design-Spec diperbarui ke v0.2.
 3. **Font dari `db.onlinewebfonts.com`.** Lisensi "Helvetica Neue ME" belum jelas dan bergantung pada server pihak ketiga.
 4. **Tidak ada `<h1>`** di halaman. Nama di hero hanya `span`; buruk untuk SEO dan pembaca layar.
@@ -116,10 +116,10 @@ Website portofolio satu halaman untuk Eza Efrizal (Front-End Developer, Semarang
 - 11 Okt 2026: dipublikasikan Bos lewat GitHub Desktop ke https://github.com/esayoef/portfolio-eza (`origin/main`), repo **private** (dicek di GitHub Desktop), laptop dan GitHub sinkron. Push berikutnya lewat GitHub Desktop (git CLI di laptop belum punya kredensial).
 
 **Belum**
-- Deploy otomatis dari Git (Vercel belum terhubung ke repo).
+- Bukti deploy otomatis dari push pertama ke `main`.
 - Domain kustom (`.com`/`.id`), header keamanan, analitik tanpa cookie (Plausible/Umami).
 
 **Langkah berikutnya**
-1. Hubungkan project Vercel `ezaefrizal` ke repo GitHub (root directory `portfolio`) agar deploy otomatis.
-2. Domain: pakai `ezaefrizal.vercel.app` dulu (keputusan Bos 12 Okt 2026). Deploy otomatis dari GitHub ditanyakan lagi ke Bos 13 Okt.
+1. Sudah: Vercel tersambung ke GitHub 13 Okt 2026 (root `portfolio`). Setiap Push origin ke `main` otomatis live. Deploy manual CLI kini dijalankan dari folder root `portfolio-eza`, bukan dari `portfolio/`.
+2. Domain: pakai `ezaefrizal.vercel.app` dulu (keputusan Bos 12 Okt 2026).
 3. Aktifkan analitik ringan.
